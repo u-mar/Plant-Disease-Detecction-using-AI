@@ -1,75 +1,205 @@
 {% extends 'base.html' %}
 {% block pagetitle %}
-Supplement Market
+Plant Care Guide
 {% endblock pagetitle %}
 
 {% block body %}
+<style>
+.category-btn {
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 2rem;
+    background: #f8f9fa;
+    color: #666;
+    font-weight: 500;
+    margin: 0.25rem;
+    transition: all 0.2s;
+}
+.category-btn.active {
+    background-image: linear-gradient(135deg,#0b7a36,#043610);
+    color: white;
+}
+.supplement-card {
+    height: 100%;
+    transition: transform 0.2s;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.supplement-card:hover {
+    transform: translateY(-5px);
+}
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+.benefits-list {
+    list-style: none;
+    padding-left: 0;
+}
+.benefits-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+.benefits-list li:before {
+    content: "•";
+    color: #28a745;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+.usage-tag {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 1rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+</style>
 
-<div class="container">
-    <div class="row mb-5 text-center text-white">
-        <div class="col-lg-10 mx-auto">
-            <h1 class="display-6" style="padding-top: 2%; font-weight: 400; color: rgb(4, 54, 4);"><b>Supplements</b></h1>
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <h1 class="display-4" style="color: rgb(4, 54, 4); font-weight: 600;">Plant Care Guide</h1>
+            <p class="lead text-muted">Learn about supplements and fertilizers that can help maintain your plants' health</p>
         </div>
     </div>
-    <div class="row">
-         <div class="col-lg-10 mx-auto">
-            <p class="lead" style="font-weight: 500; color: black;">Buy Supplements & Fertilizer at one place</p>
-        </div>
-        <div class="col-lg-2 mb-4">
-            <select id="filterDropdown" class="form-control">
-                <option value="all">All</option>
-                <option value="fertilizer">Fertilizer</option>
-                <option value="supplements">Supplements</option>
-            </select>
+
+    <!-- Categories -->
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <button class="category-btn active" data-filter="all">All Products</button>
+            <button class="category-btn" data-filter="fertilizer">Fertilizers</button>
+            <button class="category-btn" data-filter="supplements">Disease Control</button>
         </div>
     </div>
-    <div class="row">
-        <!-- Your item listing code here (similar to the code you provided) -->
+
+    <!-- Products Grid -->
+    <div class="row g-4">
         {% for index in range(supplement_name | length) %}
             {% if index != 4 %}
-                <div class="col-lg-4 col-md-6 col-sm-12 mb-4" >
-                    <div class="p-3 bg-white shadow rounded-lg" style="height: 100%; width: 90%;">
-                        <center>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card supplement-card shadow-sm">
+                        <div class="position-relative">
+                            <img src="{{supplement_image[index]}}" class="card-img-top" alt="{{supplement_name[index]}}">
                             {% if index in [3, 5, 7, 11, 15, 18, 20, 23, 24, 25, 28, 38] %}
-                            <h5>Fertilizer<b style="color: green;"> (Healthy):</b></h5>
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span class="badge bg-success">Preventive Care</span>
+                            </div>
                             {% else %}
-                            <h5>Supplements<b style="color: red;"> (Diseased):</b></h5>
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span class="badge" style="background: #ff6b4d">Treatment</span>
+                            </div>
                             {% endif %}
-                            <br>
-                            <img src={{supplement_image[index]}} width="100" height="150">
-                            <br>
-                            <br>
-                            <h6>For {{disease[index]}}</h6>
-                            <p>{{supplement_name[index]}}</p>
-                            <a target="_blank" href={{buy[index]}}>
-                                <button type="button" class="btn btn-light" style="background-image: linear-gradient(300deg, #ff5c4d, #ff4d4d); color: white; font-weight: 600;">Buy Product</button>
-                            </a>
-                        </center>
+                        </div>
+                        
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">{{supplement_name[index]}}</h5>
+                            <p class="text-muted small mb-3">For {{disease[index]}}</p>
+                            
+                            <!-- Benefits -->
+                            <h6 class="text-success mb-2">Key Benefits</h6>
+                            <ul class="benefits-list mb-3">
+                                <li>Improves plant health and resistance</li>
+                                <li>Promotes stronger root development</li>
+                                <li>Enhances nutrient absorption</li>
+                            </ul>
+
+                            <!-- Usage Tags -->
+                            <div class="mb-3">
+                                <span class="usage-tag bg-light">Soil Application</span>
+                                <span class="usage-tag bg-light">Monthly Use</span>
+                                <span class="usage-tag bg-light">Water Soluble</span>
+                            </div>
+
+                            <!-- More Info Button -->
+                            <button class="btn btn-sm btn-outline-success w-100" 
+                                    data-bs-toggle="collapse" 
+                                    data-bs-target="#info-{{index}}">
+                                Usage Instructions
+                            </button>
+                            <div class="collapse mt-3" id="info-{{index}}">
+                                <div class="card card-body bg-light border-0">
+                                    <small>
+                                        <strong>Application:</strong> Mix with water according to package instructions. 
+                                        Apply directly to soil around the plant base. Repeat monthly or as needed.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             {% endif %}
         {% endfor %}
     </div>
+
+    <!-- Tips Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="bg-light rounded-lg p-4">
+                <h4 class="text-success mb-3">Pro Tips</h4>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-start">
+                            <i class="fa fa-clock text-success me-3 mt-1"></i>
+                            <div>
+                                <h6>Best Time to Apply</h6>
+                                <p class="text-muted small">Apply fertilizers and supplements early morning or late evening for best results.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-start">
+                            <i class="fa fa-temperature-low text-success me-3 mt-1"></i>
+                            <div>
+                                <h6>Storage</h6>
+                                <p class="text-muted small">Store in a cool, dry place away from direct sunlight to maintain effectiveness.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-start">
+                            <i class="fa fa-vial text-success me-3 mt-1"></i>
+                            <div>
+                                <h6>Mixing</h6>
+                                <p class="text-muted small">Don't mix different products unless specifically recommended.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
-    document.getElementById("filterDropdown").addEventListener("change", function () {
-        var selectedFilter = this.value;
-        var items = document.querySelectorAll(".col-lg-4");
+document.addEventListener('DOMContentLoaded', function() {
+    // Category filtering
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const items = document.querySelectorAll('.col-lg-4');
 
-        items.forEach(function (item) {
-            var itemType = item.querySelector("h5").innerText.includes("Fertilizer") ? "fertilizer" : "supplements";
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Update active button
+            categoryBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
 
-            if (selectedFilter === "all" || itemType === selectedFilter) {
-                item.style.display = "block";
-            } else {
-                item.style.display = "none";
-            }
+            // Filter items
+            const filter = this.dataset.filter;
+            items.forEach(item => {
+                const isFertilizer = item.querySelector('.badge').textContent.includes('Preventive');
+                const show = filter === 'all' || 
+                           (filter === 'fertilizer' && isFertilizer) ||
+                           (filter === 'supplements' && !isFertilizer);
+                
+                item.style.display = show ? 'block' : 'none';
+            });
         });
     });
+});
 </script>
 
-
-
-
-{% endblock body %}
+{% endblock %}

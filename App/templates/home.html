@@ -4,43 +4,252 @@ Plant Disease Detection
 {% endblock pagetitle %}
 {% block body %}
 <style>
-  body{
-    overflow-x: hidden;
-  }
- 
+    .hero {
+        background: linear-gradient(135deg, rgba(4,54,4,0.06), rgba(255,145,77,0.04));
+        padding: 4rem 0 2rem 0;
+    }
+    .feature-icon {
+        font-size: 2.5rem;
+        color: #ff6b4d;
+    }
+    .card-cta {
+        border-radius: 1rem;
+        transition: transform .15s ease-in-out;
+    }
+    .card-cta:hover { transform: translateY(-6px); }
+    .market-preview img { object-fit: cover; height: 150px; width:100%; border-radius: .5rem }
+    @media (max-width: 767px) { .hero { padding-top: 2rem } }
 </style>
 
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-5" style="font-weight:700; color:#043610">Protect Your Crops with AI</h1>
+                <p class="lead text-muted" style="font-size:1.05rem;">Upload a photo of your plant and our AI will detect disease, suggest treatments and recommend supplements to help your crops thrive.</p>
 
-<div class="row mb-5 text-center text-white laptop">
-    <div class="col-lg-10 mx-auto">
-        <h3 class="display-5" style="padding-top: 10%;font-weight: 400;color: black;"><b>PLANT DISEASE DETECTION</b></h3>
-        <p class="lead" style="font-weight: 500;color: black;font-size: 17px;">This AI Engine Will Help To Detect Disease From Following Fruites And Veggies</p>
+                <div class="mt-4">
+                    <a href="/index" class="btn btn-lg btn-primary me-2" style="background-image: linear-gradient(270deg, #ff914d, #ff3131); border:none;">Start Detection</a>
+                    <a href="/market" class="btn btn-outline-success btn-lg">Browse Supplements</a>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-4 text-center">
+                        <h4 style="margin:0;">24k+</h4>
+                        <small class="text-muted">Images processed</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <h4 style="margin:0;">98%</h4>
+                        <small class="text-muted">Avg. accuracy</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <h4 style="margin:0;">Fast</h4>
+                        <small class="text-muted">Results in seconds</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="p-4 bg-white rounded-lg shadow">
+                    <img src="../static/uploads/2.png" alt="sample" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+</section>
 
-<center class="laptop">
-    <a href="/index">
-    <button class = "btn btn-large" style="background-image: linear-gradient(270deg, #ff914d, #ff3131);padding: 1% 6%;border-radius: 100px;"><span style="color: white; font-family: sans-serif; font-size: 20px;">Start  </span></button>
-</a>
+<!-- Features -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-4">
+            <div class="col-lg-8 mx-auto">
+                <h3 style="font-weight:600;">What CultiKure does</h3>
+                <p class="text-muted">A simple tool for farmers and gardeners to quickly identify plant health problems and get recommended supplements and steps to fix them.</p>
+            </div>
+        </div>
 
-</center>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 text-center card-cta">
+                    <div class="mb-3 feature-icon"><i class="fa fa-leaf"></i></div>
+                    <h5>Accurate Detection</h5>
+                    <p class="text-muted">Trained on a wide dataset of crops and diseases — gives clear labels and confidence.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 text-center card-cta">
+                    <div class="mb-3 feature-icon"><i class="fa fa-bolt"></i></div>
+                    <h5>Fast & Lightweight</h5>
+                    <p class="text-muted">Optimized inference for quick results on modest hardware.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 text-center card-cta">
+                    <div class="mb-3 feature-icon"><i class="fa fa-hand-holding-medical"></i></div>
+                    <h5>Treatment Suggestions</h5>
+                    <p class="text-muted">Get recommended supplements and steps to recover your plant's health.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-<div class="container mt-5">
-  <div class="row ">
-      <div class="col-3">
-          <div class="rounded p-3  shadow border text-center" style="width: 85%"><img src="../static/uploads/2.png" style="width: 100%;"  alt="" srcset=""></div>
-      </div>
-      <div class="col-3">
-          <div class="rounded p-3 shadow  text-center"  style="width: 85%"><img src="../static/uploads/3.png" style="width: 100%;" alt="" srcset=""></div>
-      </div>
-      <div class="col-3" >
-          <div class="rounded p-3 shadow text-center" style="width: 85%"><img src="../static/uploads/4.png"style="width: 100%;"  alt="" srcset=""></div>
-      </div>
-      <div class="col-3" >
-          <div class="rounded p-3 shadow  text-center" style="width: 85%"><img src="../static/uploads/5.png"style="width: 100%;"  alt="" srcset=""></div>
-      </div>
-  </div>
-</div>
+<!-- Supported Plants Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-4">
+            <div class="col-lg-8 mx-auto">
+                <h3 style="font-weight:600;">Supported Plants</h3>
+                <p class="text-muted">Our AI model is trained to detect diseases in these 7 plant species</p>
+            </div>
+        </div>
 
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3 card-cta h-100">
+                    <div class="mb-2" style="font-size: 3rem;">🍅</div>
+                    <h6 class="mb-1">Tomato</h6>
+                    <small class="text-muted">8 diseases</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3 card-cta h-100">
+                    <div class="mb-2" style="font-size: 3rem;">🥔</div>
+                    <h6 class="mb-1">Potato</h6>
+                    <small class="text-muted">3 diseases</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3 card-cta h-100">
+                    <div class="mb-2" style="font-size: 3rem;">🍎</div>
+                    <h6 class="mb-1">Apple</h6>
+                    <small class="text-muted">4 diseases</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3 card-cta h-100">
+                    <div class="mb-2" style="font-size: 3rem;">🌽</div>
+                    <h6 class="mb-1">Corn</h6>
+                    <small class="text-muted">4 diseases</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3 card-cta h-100">
+                    <div class="mb-2" style="font-size: 3rem;">🍇</div>
+                    <h6 class="mb-1">Grape</h6>
+                    <small class="text-muted">4 diseases</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3 card-cta h-100">
+                    <div class="mb-2" style="font-size: 3rem;">🫑</div>
+                    <h6 class="mb-1">Bell Pepper</h6>
+                    <small class="text-muted">2 diseases</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3 card-cta h-100">
+                    <div class="mb-2" style="font-size: 3rem;">🍓</div>
+                    <h6 class="mb-1">Strawberry</h6>
+                    <small class="text-muted">2 diseases</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center p-3 card-cta h-100 bg-success text-white">
+                    <div class="mb-2" style="font-size: 2rem;">✨</div>
+                    <h6 class="mb-1">More Coming</h6>
+                    <small>Stay tuned!</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-lg-8 mx-auto text-center">
+                <p class="text-muted mb-0"><strong>27 different conditions</strong> can be detected including healthy states, bacterial spots, blights, rusts, and viral infections</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <div class="p-3">
+                    <h6 class="text-uppercase">1. Snap</h6>
+                    <p class="text-muted">Take a clear photo of the affected leaf or plant.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-3">
+                    <h6 class="text-uppercase">2. Upload</h6>
+                    <p class="text-muted">Upload the image to our AI engine for analysis.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-3">
+                    <h6 class="text-uppercase">3. Act</h6>
+                    <p class="text-muted">Follow suggested steps and buy supplements from the market page.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Market preview -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-3 align-items-center">
+            <div class="col-md-8">
+                <h4 style="font-weight:600;">Featured Supplements</h4>
+                <p class="text-muted">Popular picks for crop health.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="/market" class="btn btn-outline-primary">See All</a>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card market-preview p-2">
+                    <img src="../static/uploads/3.png" alt="supp1">
+                    <div class="p-3">
+                        <h6 style="margin:0">Bio Fertilizer</h6>
+                        <small class="text-muted">For healthier soil</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card market-preview p-2">
+                    <img src="../static/uploads/4.png" alt="supp2">
+                    <div class="p-3">
+                        <h6 style="margin:0">Leaf Shield</h6>
+                        <small class="text-muted">Helps fight fungal infections</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card market-preview p-2">
+                    <img src="../static/uploads/5.png" alt="supp3">
+                    <div class="p-3">
+                        <h6 style="margin:0">Growth Booster</h6>
+                        <small class="text-muted">Nutrient supplement</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Footer -->
+<section class="py-5 bg-success text-white text-center" style="background-image: linear-gradient(135deg,#0b7a36,#043610);">
+    <div class="container">
+        <h4 style="font-weight:700">Ready to protect your crop?</h4>
+        <p class="mb-3">Start by uploading a photo — quick results and clear recommendations.</p>
+        <a href="/index" class="btn btn-light btn-lg">Analyze a Plant</a>
+    </div>
+</section>
 
 {% endblock body %}
